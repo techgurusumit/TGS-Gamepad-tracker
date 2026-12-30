@@ -6,7 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <RootNamespace>Tgs.GamepadTracker</RootNamespace>
     <AssemblyName>TGS.GamepadTracker</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
