@@ -10,7 +10,7 @@ namespace Tgs.GamepadTracker;
 public partial class MainWindow : Window
 {
     private static readonly string[] ThemeNames =
-        ["TGS Neon", "Xbox", "PlayStation", "DualSense", "Cosmic Byte", "EvoFox", "Minimal"];
+        ["TGS Neon", "TGS Custom", "Xbox White", "Xbox Black", "PlayStation", "DualSense", "Cosmic Byte", "EvoFox", "Minimal"];
 
     private readonly ObservableCollection<ControllerDevice> _devices = [];
     private readonly ConcurrentDictionary<string, ControllerInputState> _latestInputs = new(StringComparer.OrdinalIgnoreCase);
@@ -196,11 +196,13 @@ public partial class MainWindow : Window
         string LabelA, string LabelB, string LabelX, string LabelY, string Description) GetPalette(string theme) =>
         theme switch
         {
-            "Xbox" => ("#263B2D", "#55C878", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox green shell with ABXY face-button labels."),
+            "Xbox" or "Xbox White" => ("#F0F2F5", "#343C47", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox white controller skin with ABXY legends."),
+            "Xbox Black" => ("#12151A", "#7D8896", "#24A148", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox black controller skin with ABXY legends."),
             "PlayStation" => ("#242E48", "#7194D5", "#E95C72", "#55B9EC", "#8D79D8", "#E5A8C5", "×", "○", "□", "△", "PlayStation blue shell with Cross, Circle, Square and Triangle labels."),
             "DualSense" => ("#30343D", "#DCE4EE", "#E95C72", "#55B9EC", "#8D79D8", "#E5A8C5", "×", "○", "□", "△", "DualSense white-and-black look with PlayStation legends."),
             "Cosmic Byte" => ("#252A38", "#8E71D8", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", "Purple Cosmic Byte inspired shell and bright button highlights."),
             "EvoFox" => ("#292B30", "#E59A45", "#ECA83D", "#E85F67", "#55A0E8", "#7CCB91", "A", "B", "X", "Y", "EvoFox inspired graphite shell with orange trim."),
+            "TGS Custom" => ("#11151A", "#E34D5B", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", "TGS custom controller skin with red and neon accents."),
             "Minimal" => ("#25282C", "#B8C0CC", "#D5D9DF", "#D5D9DF", "#D5D9DF", "#D5D9DF", "A", "B", "X", "Y", "Low-contrast monochrome controller skin."),
             _ => ("#303B49", "#A3FF12", "#F2C14E", "#F35F75", "#4E9DFF", "#A3FF12", "A", "B", "X", "Y", "TGS neon shell with lime accent and bright face buttons.")
         };
