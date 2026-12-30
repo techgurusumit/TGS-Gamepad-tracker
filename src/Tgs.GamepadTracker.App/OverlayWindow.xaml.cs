@@ -14,6 +14,10 @@ public partial class OverlayWindow : Window
     private readonly Dictionary<string, (Border Border, TextBlock Text)> _indicators = new(StringComparer.OrdinalIgnoreCase);
     private Ellipse? _leftStickDot;
     private Ellipse? _rightStickDot;
+    private double _leftStickCenterX = 305;
+    private double _leftStickCenterY = 292;
+    private double _rightStickCenterX = 540;
+    private double _rightStickCenterY = 292;
     private ControllerInputState? _lastInput;
 
     private sealed record SkinPalette(
@@ -29,8 +33,8 @@ public partial class OverlayWindow : Window
 
         AllowsTransparency = settings.TransparentBackground;
         WindowStyle = settings.TransparentBackground || settings.Borderless
-            ? WindowStyle.None
-            : WindowStyle.SingleBorderWindow;
+            ? System.Windows.WindowStyle.None
+            : System.Windows.WindowStyle.SingleBorderWindow;
         ResizeMode = ResizeMode.CanResize;
         Topmost = settings.AlwaysOnTop;
         Width = Math.Clamp(settings.OverlayWidth, 620, 1600);
@@ -114,6 +118,8 @@ public partial class OverlayWindow : Window
         // Analog stick rings with movable centers.
         var leftCenter = p.IsPlayStation ? (345d, 345d) : (305d, 292d);
         var rightCenter = p.IsPlayStation ? (555d, 345d) : (540d, 292d);
+        _leftStickCenterX = leftCenter.Item1; _leftStickCenterY = leftCenter.Item2;
+        _rightStickCenterX = rightCenter.Item1; _rightStickCenterY = rightCenter.Item2;
         AddStick("LEFT STICK", leftCenter.Item1, leftCenter.Item2, "L3", "L3", p, out _leftStickDot);
         AddStick("RIGHT STICK", rightCenter.Item1, rightCenter.Item2, "R3", "R3", p, out _rightStickDot);
 
@@ -376,9 +382,10 @@ public partial class OverlayWindow : Window
     private static void MoveStick(Ellipse? dot, double x, double y, bool left)
     {
         if (dot is null) return;
-        var center = left ? (305d, 292d) : (540d, 292d);
-        var nx = center.Item1 + Math.Clamp(x, -1, 1) * 29;
-        var ny = center.Item2 - Math.Clamp(y, -1, 1) * 29;
+        var centerX = left ? _leftStickCenterX : _rightStickCenterX;
+        var centerY = left ? _leftStickCenterY : _rightStickCenterY;
+        var nx = centerX + Math.Clamp(x, -1, 1) * 29;
+        var ny = centerY - Math.Clamp(y, -1, 1) * 29;
         Canvas.SetLeft(dot, nx - 15);
         Canvas.SetTop(dot, ny - 15);
     }
