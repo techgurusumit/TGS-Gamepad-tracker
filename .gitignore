@@ -1,0 +1,20 @@
+# .NET build outputs
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+
+# Build/package output
+artifacts/
+release/
+*.msix
+*.appx
+*.exe
+*.pdb
+
+# Local settings and secrets
+appsettings.Local.json
+*.local.json
