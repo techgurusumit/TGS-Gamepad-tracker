@@ -379,7 +379,7 @@ public partial class OverlayWindow : Window
         pair.Text.Foreground = Brush(active ? "#101318" : palette.IsPlayStation ? "#FFFFFF" : "#11151B");
     }
 
-    private static void MoveStick(Ellipse? dot, double x, double y, bool left)
+    private void MoveStick(Ellipse? dot, double x, double y, bool left)
     {
         if (dot is null) return;
         var centerX = left ? _leftStickCenterX : _rightStickCenterX;
