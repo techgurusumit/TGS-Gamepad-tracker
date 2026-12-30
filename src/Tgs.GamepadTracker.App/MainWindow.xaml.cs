@@ -153,6 +153,14 @@ public partial class MainWindow : Window
             ControllerSelector.SelectedItem = _devices.FirstOrDefault(d => d.DeviceId == device.DeviceId);
     }
 
+    private void DisplayMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || _syncingControls) return;
+        _settings.DisplayMode = DisplayModeChoice.SelectedItem as string == "Selected Controller" ? "Selected" : "All";
+        RefreshLivePreview();
+        _ = SaveSettingsAsync();
+    }
+
     private void Theme_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_syncingControls || !IsLoaded) return;
@@ -225,6 +233,8 @@ public partial class MainWindow : Window
             SetFaceButton(FaceButtonB, false, p0.B);
             SetFaceButton(FaceButtonX, false, p0.X);
             SetFaceButton(FaceButtonY, false, p0.Y);
+            Canvas.SetLeft(LeftStickDot, 197); Canvas.SetTop(LeftStickDot, 224);
+            Canvas.SetLeft(RightStickDot, 447); Canvas.SetTop(RightStickDot, 224);
             if (_overlay?.IsVisible == true) _overlay.UpdateInput(null);
             return;
         }
@@ -250,6 +260,10 @@ public partial class MainWindow : Window
         ButtonValue.Text = active.Count == 0 ? "RELEASED" : string.Join("  ", active);
         LeftStickValue.Text = $"X {state.LeftStick.X:+0.00;-0.00;0.00}  Y {state.LeftStick.Y:+0.00;-0.00;0.00}";
         RightStickValue.Text = $"X {state.RightStick.X:+0.00;-0.00;0.00}  Y {state.RightStick.Y:+0.00;-0.00;0.00}";
+        Canvas.SetLeft(LeftStickDot, 197 + Math.Clamp(state.LeftStick.X, -1, 1) * 30);
+        Canvas.SetTop(LeftStickDot, 224 - Math.Clamp(state.LeftStick.Y, -1, 1) * 30);
+        Canvas.SetLeft(RightStickDot, 447 + Math.Clamp(state.RightStick.X, -1, 1) * 30);
+        Canvas.SetTop(RightStickDot, 224 - Math.Clamp(state.RightStick.Y, -1, 1) * 30);
         TriggerValue.Text = $"LT {state.LeftTrigger:P0}  RT {state.RightTrigger:P0}";
         InputStatusText.Text = $"INPUT: LIVE  •  {state.DisplayName}";
         if (_overlay?.IsVisible == true) _overlay.UpdateInput(state);
