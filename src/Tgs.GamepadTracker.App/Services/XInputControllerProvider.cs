@@ -19,11 +19,11 @@ public sealed class XInputControllerProvider : IControllerProvider
         {
             try
             {
-                using var controller = new Controller(slot);
+                var controller = new Controller(slot);
                 if (controller.IsConnected)
                     devices.Add(new ControllerDevice($"xinput:{(int)slot}", $"XInput Controller {(int)slot + 1}", Name, true));
             }
-            catch (SharpDXException)
+            catch (Exception)
             {
                 // A disconnected/unavailable XInput slot is normal.
             }
@@ -39,38 +39,36 @@ public sealed class XInputControllerProvider : IControllerProvider
             foreach (var slot in Slots)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                Controller? controller = null;
+                ControllerInputState? input = null;
                 try
                 {
-                    controller = new Controller(slot);
-                    if (!controller.IsConnected)
-                        continue;
+                    var controller = new Controller(slot);
+                    if (controller.IsConnected)
+                    {
+                        var state = controller.GetState();
+                        var pad = state.Gamepad;
+                        const double triggerMax = byte.MaxValue;
+                        const double stickMax = short.MaxValue;
 
-                    var state = controller.GetState();
-                    var pad = state.Gamepad;
-                    var buttons = (GamepadButtons)(ushort)pad.Buttons;
-                    const double triggerMax = byte.MaxValue;
-                    const double stickMax = short.MaxValue;
-
-                    yield return new ControllerInputState(
-                        $"xinput:{(int)slot}",
-                        $"XInput Controller {(int)slot + 1}",
-                        buttons,
-                        pad.LeftTrigger / triggerMax,
-                        pad.RightTrigger / triggerMax,
-                        new StickInput(Math.Clamp(pad.LeftThumbX / stickMax, -1, 1), Math.Clamp(pad.LeftThumbY / stickMax, -1, 1)),
-                        new StickInput(Math.Clamp(pad.RightThumbX / stickMax, -1, 1), Math.Clamp(pad.RightThumbY / stickMax, -1, 1)),
-                        DateTimeOffset.UtcNow,
-                        true);
+                        input = new ControllerInputState(
+                            $"xinput:{(int)slot}",
+                            $"XInput Controller {(int)slot + 1}",
+                            (GamepadButtons)(ushort)pad.Buttons,
+                            pad.LeftTrigger / triggerMax,
+                            pad.RightTrigger / triggerMax,
+                            new StickInput(Math.Clamp(pad.LeftThumbX / stickMax, -1, 1), Math.Clamp(pad.LeftThumbY / stickMax, -1, 1)),
+                            new StickInput(Math.Clamp(pad.RightThumbX / stickMax, -1, 1), Math.Clamp(pad.RightThumbY / stickMax, -1, 1)),
+                            DateTimeOffset.UtcNow,
+                            true);
+                    }
                 }
-                catch (SharpDXException)
+                catch (Exception)
                 {
                     // A slot can disconnect between discovery and polling.
                 }
-                finally
-                {
-                    controller?.Dispose();
-                }
+
+                if (input is not null)
+                    yield return input;
             }
 
             await Task.Delay(8, cancellationToken).ConfigureAwait(false);
