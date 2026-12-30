@@ -75,7 +75,7 @@ public partial class OverlayWindow : Window
         // Full controller body silhouette — the geometry/layout changes for PlayStation-style skins.
         var xboxBody = "M 160,205 C 122,145 70,145 48,224 L 10,355 C -3,414 42,448 94,421 L 196,355 C 264,399 636,399 704,355 L 806,421 C 858,448 903,414 890,355 L 852,224 C 830,145 778,145 740,205 C 650,145 250,145 160,205 Z";
         var psBody = "M 160,205 C 144,155 188,136 258,160 L 350,194 L 550,194 L 642,160 C 712,136 756,155 740,205 L 794,352 C 813,409 764,447 716,413 L 620,345 C 550,372 350,372 280,345 L 184,413 C 136,447 87,409 106,352 Z";
-        var shell = new Path
+        var shell = new System.Windows.Shapes.Path
         {
             Data = Geometry.Parse(p.IsPlayStation ? psBody : xboxBody),
             Fill = Brush(p.Shell),
