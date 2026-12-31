@@ -218,8 +218,11 @@ public partial class MainWindow : Window
         _dashboardSkin?.UpdateInput(state);
 
         var active = new List<string>();
+        var faceLabels = _settings.Theme is "PlayStation" or "DualSense"
+            ? ("×", "○", "□", "△")
+            : ("A", "B", "X", "Y");
         foreach (var item in new[] {
-            (GamepadButtons.A, p.LabelA), (GamepadButtons.B, p.LabelB), (GamepadButtons.X, p.LabelX), (GamepadButtons.Y, p.LabelY),
+            (GamepadButtons.A, faceLabels.Item1), (GamepadButtons.B, faceLabels.Item2), (GamepadButtons.X, faceLabels.Item3), (GamepadButtons.Y, faceLabels.Item4),
             (GamepadButtons.LeftShoulder, "LB"), (GamepadButtons.RightShoulder, "RB"),
             (GamepadButtons.Start, "START"), (GamepadButtons.Back, "BACK"),
             (GamepadButtons.DPadUp, "UP"), (GamepadButtons.DPadDown, "DOWN"),
