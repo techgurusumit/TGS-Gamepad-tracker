@@ -101,10 +101,10 @@ public sealed class ControllerSkinRenderer
         }
 
         // Distinct shoulder buttons and analog triggers.
-        AddButton("L2", "LT", _skin.LeftShoulder.X, _skin.LeftShoulder.Y, 72, 30, _skin.Dark, 11);
+        AddButton("L2", _skin.PlayStation ? "L2" : "LT", _skin.LeftShoulder.X, _skin.LeftShoulder.Y, 72, 30, _skin.Dark, 11);
         AddButton("L1", _skin.PlayStation ? "L1" : "LB", _skin.LeftShoulder.X + 73, _skin.LeftShoulder.Y + 35, 65, 29, _skin.Dark, 11);
         AddButton("R1", _skin.PlayStation ? "R1" : "RB", _skin.RightShoulder.X - 138, _skin.RightShoulder.Y + 35, 65, 29, _skin.Dark, 11);
-        AddButton("R2", "RT", _skin.RightShoulder.X - 72, _skin.RightShoulder.Y, 72, 30, _skin.Dark, 11);
+        AddButton("R2", _skin.PlayStation ? "R2" : "RT", _skin.RightShoulder.X - 72, _skin.RightShoulder.Y, 72, 30, _skin.Dark, 11);
 
         AddDpad(_skin.Dpad);
         AddStick("L STICK", _skin.LeftStick, "L3", out _leftDot);
@@ -146,8 +146,7 @@ public sealed class ControllerSkinRenderer
         };
         Canvas.SetLeft(dot, center.X - 19); Canvas.SetTop(dot, center.Y - 19); _canvas.Children.Add(dot);
         AddText(title, center.X - 58, center.Y - 73, 116, 16, _skin.Trim, 9, true);
-        AddText(key, center.X - 18, center.Y + 55, 36, 13, "#E5EAF0", 9, true);
-        _parts[key] = (new Border { Background = Brushes.Transparent, BorderBrush = Brushes.Transparent, BorderThickness = new Thickness(0) }, new TextBlock());
+        AddButton(key, key, center.X - 18, center.Y + 58, 36, 24, _skin.Dark, 10);
     }
 
     private void AddFaceButtons(Point center)
