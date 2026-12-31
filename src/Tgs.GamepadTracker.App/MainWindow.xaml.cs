@@ -199,7 +199,7 @@ public partial class MainWindow : Window
             "Xbox" or "Xbox White" => ("#F0F2F5", "#343C47", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox white controller skin with ABXY legends."),
             "Xbox Black" => ("#12151A", "#7D8896", "#24A148", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox black controller skin with ABXY legends."),
             "Xbox 360" => ("#20252D", "#8994A2", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", "Xbox 360 controller theme with its own classic button legends."),
-            "Monster" => ("#17191F", "#D4474E", "#E34D5B", "#292D35", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", "Monster black and red controller theme."),
+            "Monster" => ("#17191F", "#D4474E", "#E34D5B", "#292D35", "#A3FF12", "#F35F75", "A", "B", "X", "Y", "Monster black and red controller theme."),
             "PlayStation" => ("#242E48", "#7194D5", "#E95C72", "#55B9EC", "#8D79D8", "#E5A8C5", "×", "○", "□", "△", "PlayStation blue shell with Cross, Circle, Square and Triangle labels."),
             "DualSense" => ("#30343D", "#DCE4EE", "#E95C72", "#55B9EC", "#8D79D8", "#E5A8C5", "×", "○", "□", "△", "DualSense white-and-black look with PlayStation legends."),
             "Cosmic Byte" => ("#252A38", "#8E71D8", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", "Purple Cosmic Byte inspired shell and bright button highlights."),
