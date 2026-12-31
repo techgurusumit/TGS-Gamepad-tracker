@@ -65,23 +65,7 @@
                             <Grid Grid.Row="1" Margin="8,12">
                                 <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                 <Viewbox Stretch="Uniform" MaxHeight="360">
-                                    <Canvas Width="680" Height="360">
-                                        <Path x:Name="ControllerShell"
-                                              Data="M 120,188 C 88,145 68,155 48,190 L 20,282 C 6,328 36,346 76,325 L 160,278 C 220,318 460,318 520,278 L 604,325 C 644,346 674,328 660,282 L 632,190 C 612,155 592,145 560,188 C 500,145 180,145 120,188 Z"
-                                              Fill="#303B49" Stroke="#748397" StrokeThickness="5"/>
-                                        <Ellipse Canvas.Left="166" Canvas.Top="193" Width="100" Height="100" Fill="#1B222B" Stroke="#586575" StrokeThickness="4"/>
-                                        <Ellipse x:Name="LeftStickDot" Canvas.Left="197" Canvas.Top="224" Width="38" Height="38" Fill="#6B7787"/>
-                                        <Ellipse Canvas.Left="416" Canvas.Top="193" Width="100" Height="100" Fill="#1B222B" Stroke="#586575" StrokeThickness="4"/>
-                                        <Ellipse x:Name="RightStickDot" Canvas.Left="447" Canvas.Top="224" Width="38" Height="38" Fill="#6B7787"/>
-                                        <Rectangle Canvas.Left="92" Canvas.Top="215" Width="72" Height="20" RadiusX="5" RadiusY="5" Fill="#AAB4C0"/>
-                                        <Rectangle Canvas.Left="118" Canvas.Top="189" Width="20" Height="72" RadiusX="5" RadiusY="5" Fill="#AAB4C0"/>
-                                        <Border x:Name="FaceButtonY" Canvas.Left="540" Canvas.Top="188" Width="35" Height="35" CornerRadius="18" Background="#A3FF12"><TextBlock x:Name="FaceLabelY" Text="Y" Foreground="#101318" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <Border x:Name="FaceButtonB" Canvas.Left="580" Canvas.Top="222" Width="35" Height="35" CornerRadius="18" Background="#F35F75"><TextBlock x:Name="FaceLabelB" Text="B" Foreground="#101318" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <Border x:Name="FaceButtonX" Canvas.Left="500" Canvas.Top="222" Width="35" Height="35" CornerRadius="18" Background="#4E9DFF"><TextBlock x:Name="FaceLabelX" Text="X" Foreground="#101318" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <Border x:Name="FaceButtonA" Canvas.Left="540" Canvas.Top="256" Width="35" Height="35" CornerRadius="18" Background="#F2C14E"><TextBlock x:Name="FaceLabelA" Text="A" Foreground="#101318" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                        <TextBlock Canvas.Left="292" Canvas.Top="180" Text="TGS" Foreground="{StaticResource AccentBrush}" FontSize="30" FontWeight="Bold"/>
-                                        <TextBlock Canvas.Left="274" Canvas.Top="218" Text="GAMEPAD TRACKER" Foreground="#D9E0E8" FontSize="13" FontWeight="SemiBold"/>
-                                    </Canvas>
+                                    <Canvas x:Name="DashboardSkinCanvas" Width="900" Height="500"/>
                                 </Viewbox>
                                 <Grid Grid.Row="1" Margin="0,2,0,4">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
