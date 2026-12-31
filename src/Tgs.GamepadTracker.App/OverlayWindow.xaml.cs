@@ -108,12 +108,13 @@ public partial class OverlayWindow : Window
         AddIndicator("R1", "R1", 628, 121, 92, 34, p);
         AddIndicator("R2", "R2 0%", 656, 74, 132, 38, p);
 
-        // D-pad.
+        // D-pad: four independently rendered directions, not one generic D-PAD badge.
         var dpadX = p.IsPlayStation ? 188d : 182d;
         var dpadY = p.IsPlayStation ? 264d : 266d;
-        AddRoundedPanel(dpadX + 25, dpadY, 28, 92, "#171B22", "#657180", 7, 1);
-        AddRoundedPanel(dpadX - 7, dpadY + 32, 92, 28, "#171B22", "#657180", 7, 1);
-        AddIndicator("DPAD", "D-PAD", 126, 365, 125, 30, p);
+        AddIndicator("DPAD_UP", "▲", dpadX + 31, dpadY - 2, 30, 30, p);
+        AddIndicator("DPAD_DOWN", "▼", dpadX + 31, dpadY + 62, 30, 30, p);
+        AddIndicator("DPAD_LEFT", "◀", dpadX - 2, dpadY + 31, 30, 30, p);
+        AddIndicator("DPAD_RIGHT", "▶", dpadX + 64, dpadY + 31, 30, 30, p);
 
         // Analog stick rings with movable centers.
         var leftCenter = p.IsPlayStation ? (345d, 345d) : (305d, 292d);
@@ -299,7 +300,8 @@ public partial class OverlayWindow : Window
             SetIndicator("L1", false); SetIndicator("R1", false);
             SetIndicator("L3", false); SetIndicator("R3", false);
             SetIndicator("VIEW", false); SetIndicator("START", false);
-            SetIndicator("DPAD", false);
+            SetIndicator("DPAD_UP", false); SetIndicator("DPAD_DOWN", false);
+            SetIndicator("DPAD_LEFT", false); SetIndicator("DPAD_RIGHT", false);
             SetTrigger("L2", 0); SetTrigger("R2", 0);
             SetFace("A", false); SetFace("B", false); SetFace("X", false); SetFace("Y", false);
             MoveStick(_leftStickDot, 0, 0, true);
@@ -326,14 +328,19 @@ public partial class OverlayWindow : Window
         var y = input.Buttons.HasFlag(GamepadButtons.Y);
         SetFace("A", a); SetFace("B", b); SetFace("X", x); SetFace("Y", y);
 
+        var up = input.Buttons.HasFlag(GamepadButtons.DPadUp);
+        var down = input.Buttons.HasFlag(GamepadButtons.DPadDown);
+        var left = input.Buttons.HasFlag(GamepadButtons.DPadLeft);
+        var right = input.Buttons.HasFlag(GamepadButtons.DPadRight);
         var dpad = new List<string>();
-        if (input.Buttons.HasFlag(GamepadButtons.DPadUp)) dpad.Add("UP");
-        if (input.Buttons.HasFlag(GamepadButtons.DPadDown)) dpad.Add("DOWN");
-        if (input.Buttons.HasFlag(GamepadButtons.DPadLeft)) dpad.Add("LEFT");
-        if (input.Buttons.HasFlag(GamepadButtons.DPadRight)) dpad.Add("RIGHT");
+        if (up) dpad.Add("UP");
+        if (down) dpad.Add("DOWN");
+        if (left) dpad.Add("LEFT");
+        if (right) dpad.Add("RIGHT");
         var dpadText = dpad.Count == 0 ? "—" : string.Join(" + ", dpad);
         DpadSummary.Text = $"D-PAD {dpadText}";
-        SetIndicator("DPAD", dpad.Count > 0);
+        SetIndicator("DPAD_UP", up); SetIndicator("DPAD_DOWN", down);
+        SetIndicator("DPAD_LEFT", left); SetIndicator("DPAD_RIGHT", right);
 
         InputSummary.Text =
             $"L1 {(l1 ? "●" : "—")}  L2 {input.LeftTrigger:P0}  L3 {(l3 ? "●" : "—")}     " +
