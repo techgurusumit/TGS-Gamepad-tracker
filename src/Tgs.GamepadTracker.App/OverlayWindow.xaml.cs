@@ -400,6 +400,8 @@ public partial class OverlayWindow : Window
     private static SkinPalette GetPalette(string theme) => theme switch
     {
         "Xbox Black" => new("#12151A", "#7D8896", "#91D96B", "#252B34", "#24A148", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", false, "Xbox layout • black controller skin"),
+        "Xbox 360" => new("#20252D", "#8994A2", "#38A95B", "#252B34", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", false, "Xbox 360 classic controller theme"),
+        "Monster" => new("#17191F", "#D4474E", "#E34D5B", "#292D35", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", false, "Monster black and red controller theme"),
         "Xbox" or "Xbox White" => new("#F0F2F5", "#343C47", "#38A95B", "#252A32", "#22A447", "#E65A68", "#478CE6", "#E4C34B", "A", "B", "X", "Y", false, "Xbox layout • white controller skin"),
         "PlayStation" or "DualSense" => new("#F0F1F4", "#343A45", "#E94B58", "#262B34", "#E95C72", "#55B9EC", "#8D79D8", "#E5A8C5", "×", "○", "□", "△", true, "PlayStation layout • Cross, Circle, Square and Triangle"),
         "Cosmic Byte" => new("#252733", "#8E71D8", "#B18BFF", "#171B24", "#A3FF12", "#F35F75", "#4E9DFF", "#F2C14E", "A", "B", "X", "Y", false, "Cosmic Byte inspired controller layout"),
